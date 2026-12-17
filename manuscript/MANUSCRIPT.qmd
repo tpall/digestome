@@ -17,9 +17,9 @@ abstract: |
   anaerobic digestion built exclusively on sources that are free for commercial use
   (NCBIfam, public domain; Pfam, CC0; Rhea, CC BY), together with a scorer that
   reports pathway completeness, branch capability and, for hydrolysis, whether the enzyme
-  is built for export. Benchmarked against 1,401 metagenome-assembled genomes from 134
-  anaerobic digesters, the panel assigned no methanogenesis route to any of 1,361
-  non-methanogens, and every acetoclastic call fell within *Methanosarcina* or
+  is built for export. Benchmarked against 1,401 metagenome-assembled genomes recovered from 134
+  digester metagenomes, the panel assigned no methanogenesis route to any of the 1,353 genomes from
+  outside methanogen lineages, and every acetoclastic call fell within *Methanosarcina* or
   *Methanothrix*. The result held for 3,043 species representatives from the Genome Taxonomy Database, spanning 203 phyla,
   which are built differently from binned metagenomes: the only background genomes given a
   route were two archaea carrying `mcrA`, and none of the 90 anaerobic methane and alkane oxidisers
@@ -153,7 +153,7 @@ Here we address licensing and interpretation together. We describe a curated mar
 drawing only on commercially usable sources, and a scorer built so that each of these
 gaps produces an explicit statement rather than a potentially misleading number. We then
 assess specificity against reference genomes of known metabolism and against 1,401
-metagenome-assembled genomes from full-scale digesters, and quantify how much the export
+metagenome-assembled genomes from laboratory- and full-scale digesters, and quantify how much the export
 test changes the hydrolytic capacity attributed to a community.
 
 # Methods
@@ -330,7 +330,7 @@ syntrophic fatty-acid oxidiser (*Syntrophomonas wolfei*), and *Escherichia coli*
 control. *E. coli* carries `pta`, `ackA`, `folD`, `atoB` and the complete *eut* operon, exercising
 most of the gene-symbol collisions the panel guards against; any methanogenesis gate firing on it
 indicates a defect. An assertion suite runs the full path (proteome, `hmmsearch`, scorer) over
-these genomes and checks 24 statements about gates, markers and genus assignment, exiting
+these genomes and checks 25 statements about gates, markers and genus assignment, exiting
 non-zero on disagreement. One assertion is deliberately inverted: syntrophic butyrate oxidation must report as *not assessable*
 in *S. wolfei*, an organism that performs the pathway, because two of its four required markers
 have no licence-clean model. Asserting the honest blank prevents it from silently degrading into a
@@ -363,38 +363,45 @@ required for the pyrrolysine marker described below.
 ### Digester catalogue
 
 The catalogue comprises 1,401 metagenome-assembled genomes recovered from 134
-anaerobic digesters
-spanning multiple plants, feedstocks and operating temperatures [@campanaro2020; NCBI
+metagenome samples of laboratory-scale reactors and full-scale biogas plants,
+spanning multiple feedstocks and operating temperatures [@campanaro2020; NCBI
 BioProject PRJNA602310]. Taxonomic assignments accompanying the catalogue were used for the
-lineage-confirmed gates.
+lineage-confirmed gates. For the benchmark, each genome was classed by its NCBI organism name, which
+does not depend on the panel: named to a methanogen lineage (40 genomes); archaea whose names are too
+broad to say whether they are methanogens (8 genomes: Methanobacteriota 5, *Thermoplasmatales* 3); and all
+other genomes (1,353).
 
 # Results
 
 ## The panel passes all reference-genome assertions
 
-The assertion suite passes 24 of 24, including the inverted *S. wolfei* assertion and every
+The assertion suite passes 25 of 25, including the inverted *S. wolfei* assertion and every
 negative assertion on *E. coli*.
 
 ## No methanogenesis route is assigned to any non-methanogen
 
 The panel was applied to the 1,401 digester MAGs (@tbl-specificity).
 
-| | |
-|:---|---:|
-| MAGs carrying `mcrA` | 40 of 1,401 |
-| Acetoclastic calls | 6, all *Methanosarcina* or *Methanothrix* |
-| Acetoclastic calls outside those genera | 0 |
-| Non-methanogens assigned any methanogenesis route | 0 of 1,361 |
-| Methanogens with no route assigned | 3 of 40 |
+| class, by NCBI organism name | genomes | `mcrA` detected | route assigned |
+|:---|---:|---:|---:|
+| named methanogen lineage | 40 | 33 | 30 |
+| archaea with unresolved names | 8 | 7 | 7 |
+| all other genomes | 1,353 | 0 | 0 |
 
-: Methanogenesis route assignment across 1,401 digester MAGs. {#tbl-specificity}
+: Detection of `mcrA` and methanogenesis route assignment across 1,401 digester MAGs. {#tbl-specificity}
 
-The absence of route assignments among 1,361 bacterial genomes is the principal specificity
-result. The three methanogens without a route lost it to the lineage policy and the step-based
+None of the 1,353 genomes from outside methanogen lineages carried a detectable `mcrA` or received a
+route, which is the principal specificity result. Every route requires `mcrA`, so the test is of that
+marker: a spurious `mcrA` hit in any of these genomes would have counted against the panel. All six
+acetoclastic calls fell in *Methanosarcina* or *Methanothrix*. Of the 40 genomes named to a methanogen
+lineage, 30 (75%) received a route. Seven of the other ten have no detectable `mcrA`, and gene content
+cannot say whether the gene is absent or the bin incomplete. The other three carry `mcrA` but lost their
+route to the lineage policy and the step-based
 hydrogenotrophic gate: two *Methanothrix* bins carry the C1 pathway but not the acetate markers,
 and a *Methanothermobacter* bin has three of the six C1 steps. Their earlier hydrogenotrophic
 calls were the error the policy removes, so they count against sensitivity rather than
-specificity. Catalogue taxonomy here is the authors' NCBI names, which give a genus only.
+specificity. The seven routes among the unresolved archaea are all methylotrophic. Catalogue taxonomy here
+is the authors' NCBI names, which give one rank only.
 
 The benchmark also identified a genuine gap. Seven `mcrA`-carrying genomes initially received no
 route; all carried none of the eight C1 carriers, which is correct biology for the obligate
@@ -612,8 +619,8 @@ gate requires the one marker that is hardest to match by accident. This is a des
 and it is the reason the audits described in Methods, of curated
 accessions and of symbol matches, are aimed at completeness figures rather than at the gates.
 
-Scoring 1,361 bacterial genomes and assigning none of them a route tests that design directly,
-and the GTDB representatives extend it: those genomes were not binned at all, so agreement between
+Scoring 1,353 digester genomes from outside methanogen lineages and finding `mcrA` in none of them
+tests that design directly, and the GTDB representatives extend it: those genomes were not binned at all, so agreement between
 the digester and GTDB collections cannot be explained by a shared assembly pipeline. The genomes outside the
 methanogen orders that did receive a route are the informative cases rather than the failures.
 Each carries `mcrA`, and one belongs to an order of methyl-reducing methanogens that our own list
@@ -720,7 +727,7 @@ substitute here, for a quantitative rather than a conceptual reason. A single-ge
 move, because presence in a sample does show that some organism carries the gene. A multi-gene gate
 does not: different organisms can satisfy its members, and the false-positive rate grows with how
 common the individual markers are. The hydrogenotrophic gate is the worst case in this panel. Its
-threshold of four present among eight carriers lets a call be assembled from unrelated genomes in many
+threshold of four of six C1 steps lets a call be assembled from unrelated genomes in many
 ways.
 
 Contig-level co-occurrence keeps the evidence within one organism without a bin, but it does not
@@ -729,8 +736,10 @@ should be run on them. Binned input answers what an organism can do, and assembl
 whether a sample contains a capability. The two questions have different error models and should be
 kept apart.
 
-Taxonomic ground truth. Both the specificity and the sensitivity figures are measured
-against order-level labels, and those labels were wrong in both directions here.
+Taxonomic ground truth. The specificity and sensitivity figures are measured
+against taxonomic labels: organism names in the digester catalogue, where eight archaeal names are too
+broad to class, and order-level labels in the GTDB sample. The order-level labels were wrong in both
+directions here.
 *Methanonatronarchaeales* are methanogens that our order list did not include, so a correct call
 counted as a false positive until the benchmark classes were corrected. The anaerobic methane and alkane oxidisers sit inside methanogen
 orders; an order-level benchmark counts their routes as correct methanogen calls, and it did so
@@ -768,7 +777,9 @@ InterPro/Pfam and Rhea; no licensed database is required at any stage. The bench
 available from NCBI BioProject PRJNA602310 [@campanaro2020]. Code is released under the MIT
 licence and the curated panel under CC BY 4.0.
 
-Every number in this manuscript was produced with version 0.1.2 (Git tag `v0.1.2`). Releases are
+The software described here is version 0.1.3 (Git tag `v0.1.3`). Its scoring code is unchanged from
+version 0.1.2, with which the benchmarks were scored; it adds the script that classes the digester genomes
+by organism name (`scripts/summarise_catalogue_benchmark.py`). Releases are
 archived at Zenodo under DOI [10.5281/zenodo.22913615](https://doi.org/10.5281/zenodo.22913615),
 which lists every version and resolves to the latest, and the code is developed at
 <https://github.com/tpall/digestome>.

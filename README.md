@@ -11,7 +11,7 @@ Cite the paper: Päll T. *digestome: a licence-clean marker-gene panel for funct
 anaerobic digestion microbiomes.* bioRxiv, 2026. DOI
 [10.64898/2026.09.28.755039](https://www.biorxiv.org/content/10.64898/2026.09.28.755039).
 The software is archived at Zenodo, DOI [10.5281/zenodo.22913615](https://doi.org/10.5281/zenodo.22913615)
-(all versions; the paper uses v0.1.2).
+(all versions; the paper uses v0.1.3).
 
 > **Two entry points.** The command-line path needs only HMMER and Python 3
 > (standard library), with no licensed database at any stage. A Nextflow workflow
@@ -65,7 +65,7 @@ access, and it gains nothing from a task graph.
 ```bash
 export DB=/path/to/databases          # site-specific, required, never defaulted
 
-nextflow pull tpall/digestome -r v0.1.2   # or git clone; the copy lands in ~/.nextflow/assets/tpall/digestome
+nextflow pull tpall/digestome -r v0.1.3   # or git clone; the copy lands in ~/.nextflow/assets/tpall/digestome
 cd ~/.nextflow/assets/tpall/digestome     # (or your clone)
 
 bash scripts/prefetch_ncbifam.sh          # NCBIfam + Rhea   (login node: needs internet)
@@ -81,7 +81,7 @@ Per-genome parallelism, resume, and executor independence: the same command runs
 on a laptop, a SLURM cluster or a cloud batch service.
 
 ```bash
-nextflow run tpall/digestome -r v0.1.2 \
+nextflow run tpall/digestome -r v0.1.3 \
     --proteomes 'mags/*.faa' \
     --db        $DB \
     --gtdbtk    gtdbtk.bac120.summary.tsv \
@@ -101,13 +101,13 @@ timeline and report under `results/pipeline_info/`.
 A samplesheet works instead of a glob when names matter:
 
 ```bash
-nextflow run tpall/digestome -r v0.1.2 --input samples.csv --db $DB     # columns: sample,faa
+nextflow run tpall/digestome -r v0.1.3 --input samples.csv --db $DB     # columns: sample,faa
 ```
 
 To check the wiring without tools, data or a database:
 
 ```bash
-nextflow run tpall/digestome -r v0.1.2 -profile test -stub-run
+nextflow run tpall/digestome -r v0.1.3 -profile test -stub-run
 ```
 
 ### Option B: command line, for a handful of genomes
@@ -207,6 +207,10 @@ bash scripts/fetch_biogas_catalogue.sh                       # login: proteomes 
 python3 scripts/build_genus_orders.py <gtdb>/taxonomy/gtdb_taxonomy.tsv > $DB/ad_panel/genus_orders.tsv
 mkdir -p logs && GENUS_ORDERS=$DB/ad_panel/genus_orders.tsv sbatch scripts/score_catalogue.sbatch
 ```
+
+`python3 scripts/summarise_catalogue_benchmark.py --work $DB/ad_panel_test/biogas_catalogue --scored <scored dir>`
+then prints the manuscript's specificity table, with genomes classed by NCBI organism name rather than by
+the marker under test.
 
 The catalogue's taxonomy is NCBI genus names, so `genus_orders.tsv` (genus → GTDB order) is what lets
 the order-level rules read it. `scripts/subset_catalogue_plant.py` cuts a single plant out of the
